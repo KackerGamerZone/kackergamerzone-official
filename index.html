@@ -1,93 +1,188 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title> Kacker Gamer Zone</title>
-<link rel="icon" type"image/png"
-href="Logo.jpg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="Kacker Gamer Zone — Malayalam Free Fire gaming, videos, Shorts and community links.">
+  <title>Kacker Gamer Zone | Official</title>
+  <link rel="icon" type="image/jpeg" href="Logo.jpg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #09090d;
+      --panel: #14141c;
+      --panel-2: #1b1b25;
+      --text: #f5f5f7;
+      --muted: #aaaab8;
+      --red: #ff334f;
+      --cyan: #13bda0;
+      --line: rgba(255,255,255,.11);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 50% -15%, rgba(255,51,79,.20), transparent 42%),
+        radial-gradient(ellipse at 100% 35%, rgba(19,189,160,.09), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    img { max-width: 100%; height: auto; }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(9,9,13,.84); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 64px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .brand { font-weight: 900; letter-spacing: .04em; text-decoration:none; }
+    .brand span { color: var(--red); }
+    .navlinks { display:flex; flex-wrap:wrap; gap:18px; }
+    .navlinks a { color:var(--muted); text-decoration:none; font-size:.92rem; }
+    .navlinks a:hover { color:white; }
+    .hero { padding: 38px 0 28px; text-align:center; }
+    .banner {
+      display:block; width:100%; max-height:250px; object-fit:contain;
+      margin: 0 auto 22px; border-radius:var(--radius);
+    }
+    .creator { display:block; width:min(600px, 90%); margin:0 auto 20px; }
+    .eyebrow { color:var(--cyan); text-transform:uppercase; letter-spacing:.18em; font-size:.75rem; font-weight:800; }
+    h1 { margin:8px 0; font-size:clamp(2rem, 6vw, 4rem); line-height:1.05; }
+    .accent { color:var(--red); text-shadow:0 0 28px rgba(255,51,79,.25); }
+    .intro { max-width:650px; margin:14px auto 24px; color:var(--muted); }
+    .actions { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding:12px 20px; border-radius:999px; font-weight:800; text-decoration:none;
+      border:1px solid var(--line); transition:transform .18s, background .18s;
+    }
+    .btn:hover { transform:translateY(-2px); }
+    .btn-primary { background:var(--red); border-color:var(--red); color:white; }
+    .btn-secondary { background:var(--panel); }
+    .ticker { overflow:hidden; border-block:1px solid rgba(19,189,160,.45); background:#10151a; color:#fff; }
+    .ticker-inner { padding:10px 0; white-space:nowrap; font-weight:800; animation:slide 24s linear infinite; }
+    @keyframes slide { from { transform:translateX(100%); } to { transform:translateX(-100%); } }
+    section { padding:38px 0; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:18px; }
+    h2 { margin:0; font-size:clamp(1.5rem,4vw,2.2rem); }
+    .section-head p { margin:4px 0 0; color:var(--muted); }
+    .social-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+    .social-card {
+      min-height:84px; display:flex; align-items:center; gap:14px; padding:12px;
+      background:linear-gradient(145deg,var(--panel-2),var(--panel));
+      border:1px solid var(--line); border-radius:16px; text-decoration:none;
+      transition:transform .18s,border-color .18s;
+    }
+    .social-card:hover { transform:translateY(-3px); border-color:var(--cyan); }
+    .social-card img { width:100%; max-width:170px; max-height:54px; object-fit:contain; }
+    .social-card span { font-weight:800; }
+    .content-card { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
+    .feature-link { display:block; padding:12px; }
+    .feature-link img { display:block; width:100%; border-radius:12px; }
+    .shorts-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .short-card { padding:10px; background:var(--panel); border:1px solid var(--line); border-radius:16px; }
+    .short-card img { display:block; width:100%; border-radius:10px; }
+    .more { text-align:center; margin-top:18px; }
+    .notice { text-align:center; color:var(--muted); padding:18px; border:1px dashed var(--line); border-radius:14px; }
+    footer { margin-top:24px; padding:26px 0; border-top:1px solid var(--line); color:var(--muted); text-align:center; }
+    footer a { color:var(--text); }
+    @media (max-width:600px) {
+      .wrap { width:min(100% - 22px,1120px); }
+      .nav { padding:10px 0; align-items:flex-start; flex-direction:column; }
+      .navlinks { gap:12px; }
+      .hero { padding-top:22px; }
+      .banner { max-height:150px; }
+      .section-head { align-items:flex-start; flex-direction:column; }
+      .social-grid { grid-template-columns:1fr; }
+      .social-card img { max-width:145px; }
+      .shorts-grid { grid-template-columns:1fr; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; }
+    }
+  </style>
 </head>
-<body background="1438245581.jpg">
-<div style="text-align:center;"><img width= "1025" height= "174" src="Web banner.png" ></div>
-<hr color="#13bda0" size="5">
-<h5 align= "center" ><img width= "600.5" height= "181" src="Web creator.png" ></div></h1>
-<MARQUEE Height="30" Vspace="0" Bgcolor="Black" Direction="LEFT" SCROLL="50"><FONT Face="impact" color="white"><b>🔔 Welcome to official website of Kacker Gamer Zone. </FONT>🔔 <FONT Face="impact" color="RED">🔔 Welcome to official website of Kacker Gamer Zone. </FONT>🔔 <FONT Face="impact" color="YELLOW">🔔 Welcome to official website of Kacker Gamer Zone. </FONT>🔔 <FONT Face="impact" color="GREEN">🔔 Welcome to official website of Kacker Gamer Zone. </FONT>🔔 <FONT Face="impact" color="CYAN">🔔 Welcome to official website of Kacker Gamer Zone. </FONT>🔔 <FONT Face="impact" color="ORANGE">🔔 Welcome to official website of Kacker Gamer Zone. </FONT>🔔<FONT Face="impact" color="MAGENTA">🔔 Welcome to official website of Kacker Gamer Zone. </FONT>🔔 <FONT Face="impact" color="#b22222">🔔 Welcome to official website of Kacker Gamer Zone. </FONT>🔔 <FONT Face="impact" color="PURPLE">🔔 Welcome to official website of Kacker Gamer Zone. </FONT>🔔</b></MARQUEE>
-<hr color="#13bda0" size="5">
-<h1 align= "center" ><FONT Face="BurbankBigCondensed-Black.otf" color="Red">⬇⬇⬇  Here is all social media links ⬇⬇⬇ </FONT></h1>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home">KACKER <span>GAMER ZONE</span></a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#social">Socials</a><a href="#videos">Videos</a><a href="#shorts">Shorts & Reels</a>
+      </nav>
+    </div>
+  </header>
 
-<br>
+  <main id="home">
+    <div class="wrap hero">
+      <img class="banner" src="Web banner.png" alt="Kacker Gamer Zone website banner" fetchpriority="high">
+      <img class="creator" src="Web creator.png" alt="Kacker Gamer Zone creator branding">
+      <div class="eyebrow">Malayalam Free Fire Creator</div>
+      <h1>WELCOME TO <span class="accent">KACKER GAMER ZONE</span></h1>
+      <p class="intro">Free Fire videos, Shorts and gaming updates. Join the community and follow the latest uploads.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://linktw.in/akKbAu" target="_blank" rel="noopener noreferrer">▶ Subscribe on YouTube</a>
+        <a class="btn btn-secondary" href="#videos">Explore videos ↓</a>
+      </div>
+    </div>
 
-<A Href="https://linktw.in/akKbAu"><h1 align="center"><img width="566" height="59" src=Youtube_Link_Button.png></h1></A Href>
+    <div class="ticker" aria-label="Welcome message">
+      <div class="ticker-inner">🔔 WELCOME TO THE OFFICIAL WEBSITE OF KACKER GAMER ZONE&nbsp; • &nbsp;MALAYALAM FREE FIRE GAMING&nbsp; • &nbsp;THANK YOU FOR YOUR SUPPORT&nbsp; • &nbsp;</div>
+    </div>
 
-<A Href="https://linktw.in/sWVKTC"><h1 align="center"><img width="566" height="59" src=Instagram_Link_Button.png></h1></A Href>
+    <section id="social">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Stay connected</div><h2>Social Media Links</h2><p>Follow Kacker Gamer Zone on your favourite platforms.</p></div>
+        </div>
+        <div class="social-grid">
+          <a class="social-card" href="https://linktw.in/akKbAu" target="_blank" rel="noopener noreferrer"><img src="Youtube_Link_Button.png" alt=""><span>YouTube ↗</span></a>
+          <a class="social-card" href="https://linktw.in/sWVKTC" target="_blank" rel="noopener noreferrer"><img src="Instagram_Link_Button.png" alt=""><span>Instagram ↗</span></a>
+          <a class="social-card" href="https://www.threads.com/@kacker_gamer_zone?xmt=AQF0u9nVa7KLIrrorpp8a-exAz7gul75jQBL1_66-ytfbMU" target="_blank" rel="noopener noreferrer"><img src="Threads_Link_Button.png" alt=""><span>Threads ↗</span></a>
+          <a class="social-card" href="https://linktw.in/BSRvzI" target="_blank" rel="noopener noreferrer"><img src="Facebook_Link_Button.png" alt=""><span>Facebook ↗</span></a>
+          <a class="social-card" href="https://www.rooter.gg/profile/2026320115?tab=videos" target="_blank" rel="noopener noreferrer"><img src="Rooter_Link_Button.png" alt=""><span>Rooter ↗</span></a>
+          <a class="social-card" href="https://discord.gg/Pnc2yNqR" target="_blank" rel="noopener noreferrer"><img src="Discord_Link_Button.png" alt=""><span>Discord ↗</span></a>
+          <a class="social-card" href="mailto:kackergamerzonehelpline@gmail.com"><img src="Lock_It_Function1.png" alt=""><span>Contact by email ↗</span></a>
+        </div>
+      </div>
+    </section>
 
-<A Href="https://www.threads.com/@kacker_gamer_zone?xmt=AQF0u9nVa7KLIrrorpp8a-exAz7gul75jQBL1_66-ytfbMU"><h1 align="center"><img width="566" height="59" src=Threads_Link_Button.png></h1></A Href>
+    <section id="videos">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Watch now</div><h2>Latest Videos</h2><p>Watch the latest full-length gaming videos.</p></div></div>
+        <div class="content-card">
+          <a class="feature-link" href="Latest_Video_Page_Fix1_Click1.html"><img src="Latest_Videos_DataCell1.png" alt="Open the featured latest video"></a>
+        </div>
+        <div class="more"><a class="btn btn-secondary" href="Latest_Video_Page.html">See all videos →</a></div>
+      </div>
+    </section>
 
-<A Href="https://linktw.in/BSRvzI"><h1 align="center"><img width="566" height="59" src=Facebook_Link_Button.png></h1></A Href>
+    <section id="shorts">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Quick clips</div><h2>Latest Shorts &amp; Reels</h2><p>Highlights and short-form gaming content.</p></div></div>
+        <div class="shorts-grid">
+          <article class="short-card"><a href="Latest_Shorts&Reels_Page_Click14.html"><img src="Latest Shorts and Reels DataCell12.png" alt="Open Shorts and Reels feature 1"></a></article>
+          <article class="short-card"><a href="Latest_Shorts&Reels_Page_Click13.html"><img src="Latest Shorts and Reels DataCell11.png" alt="Open Shorts and Reels feature 2"></a></article>
+          <article class="short-card"><a href="Latest_Shorts&Reels_Page_Click12.html"><img src="Latest Shorts and Reels DataCell10.png" alt="Open Shorts and Reels feature 3"></a></article>
+          <article class="short-card"><a href="Latest_Shorts&Reels_Page_Click10.html"><img src="Latest Shorts and Reels DataCell9.png" alt="Open Shorts and Reels feature 4"></a></article>
+        </div>
+        <div class="more"><a class="btn btn-secondary" href="Latest_Shorts&Reels_Page.html">See all Shorts &amp; Reels →</a></div>
+      </div>
+    </section>
 
-<A Href="https://www.rooter.gg/profile/2026320115?tab=videos"><h1 align="center"><img width="566" height="59" src=Rooter_Link_Button.png></h1></A Href>
+    <div class="wrap"><p class="notice">📢 Website updates are published during holidays. Check back for new content!</p></div>
+  </main>
 
-<A Href="https://discord.gg/Pnc2yNqR"><h1 align="center"><img width="566" height="59" src=Discord_Link_Button.png></h1></A Href>
-
-<A Href=mailto:kackergamerzonehelpline@gmail.com><h1 align="center"><img width="566" height="59" src=Lock_It_Function1.png></h1></A Href>
-<HR Size=10 color=gray>
-<H1 Align="center"><b><FONT Color="White">Latest Videos</FONT></b></H1>
-
-<h1 align="center"><A Href="Latest_Video_Page_Fix1_Click1.html"> <img width="834" height="194" src="Latest_Videos_DataCell1.png"></a Href></h1>
-<br>
-<h1 align="center"><A Href="Latest_Video_Page.html"><img width="158" height="59" src="See_More_Button.png"></a Href></h1>
-<br>
-<HR Size=10 color=gray>
-  <H1 Align="center"><b><FONT Color="White">Latest Shorts & Reels</FONT></b></H1>
-  
-  <h1 Align="center"><A Href="Latest_Shorts&Reels_Page_Click14.html"><img width="834" height="194" src="Latest Shorts and Reels DataCell12.png"></A></H1>
-  <br>
-  <h1 Align="center"><A Href="Latest_Shorts&Reels_Page_Click13.html"><img width="834" height="194" src="Latest Shorts and Reels DataCell11.png"></A></H1>
-  <br>
-  <h1 Align="center"><A Href="Latest_Shorts&Reels_Page_Click12.html"><img width="834" height="194" src="Latest Shorts and Reels DataCell10.png"></A></H1>
-  <br>
-  <h1 Align="center"><A Href="Latest_Shorts&Reels_Page_Click10.html"><img width="834" height="194" src="Latest Shorts and Reels DataCell9.png"></A></H1>
-  <br>
- 
-<h1 align="center"><A Href="Latest_Shorts&Reels_Page.html"><img width="158" height="59" src="See_More_Button.png"></a Href></h1>
-<br>
-  <MARQUEE Height="30" Vspace="0" Bgcolor="Red" Direction="LEFT" SCROLL="50"><FONT color="white"><b>⚠Note: This website updates every holidays.</b></FONT>
-<br>
-  
-    <HR Size=10 color=gray>
-<address align="center"> <FONT Color="WHite"> &copy; Copyright 2021 - 2026, Kacker Gamer Zone</FONT> </address>
-
-
+  <footer>
+    <div class="wrap">
+      <p>© 2021–2026 Kacker Gamer Zone. All rights reserved.</p>
+      <p><a href="mailto:kackergamerzonehelpline@gmail.com">kackergamerzonehelpline@gmail.com</a></p>
+    </div>
+  </footer>
 </body>
-
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
